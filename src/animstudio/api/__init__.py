@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from animstudio.api import health
+from animstudio.api import create, health
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
+api_router.include_router(create.router)
 
 __all__ = ["api_router"]

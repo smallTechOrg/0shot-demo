@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Gallery — Animation Studio</title>
   <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/create.css">
 </head>
 <body>
   <header class="app-header">
@@ -15,11 +16,29 @@
     </nav>
   </header>
   <main class="container">
-    <section class="card empty-state">
-      <h1>Your Gallery</h1>
-      <p>Nothing saved yet — make something in the <a href="/">Studio</a>!</p>
-      <span class="badge badge-stub">The Gallery arrives in Phase 1</span>
-    </section>
+    <h1>Your Gallery</h1>
+    <section id="grid" class="gallery-grid"></section>
   </main>
+  <script>
+    (async () => {
+      const grid = document.getElementById("grid");
+      const r = await fetch("/api/animations");
+      const items = (await r.json()).data || [];
+      if (!items.length) {
+        grid.innerHTML = '<section class="card empty-state"><p>Nothing saved yet — make something in the <a href="/">Studio</a>!</p></section>';
+        return;
+      }
+      for (const a of items) {
+        const card = document.createElement("article");
+        card.className = "card var-card";
+        const h = document.createElement("h3"); h.textContent = a.title;
+        const f = document.createElement("iframe");
+        f.className = "frame"; f.setAttribute("sandbox", "allow-scripts"); f.title = a.title; f.srcdoc = a.html;
+        const p = document.createElement("p"); p.className = "meta";
+        p.textContent = `“${a.prompt}” · ${a.technique} · ${new Date(a.created_at).toLocaleString()}`;
+        card.append(h, f, p); grid.append(card);
+      }
+    })();
+  </script>
 </body>
 </html>

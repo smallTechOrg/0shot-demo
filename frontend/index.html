@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Animation Studio</title>
   <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/create.css">
 </head>
 <body>
   <header class="app-header">
@@ -15,11 +16,17 @@
     </nav>
   </header>
   <main class="container">
-    <section class="card empty-state">
-      <h1>Animation Studio</h1>
-      <p>Describe a loop and get two takes in different styles.</p>
-      <span class="badge badge-stub">The Studio arrives in Phase 1</span>
+    <section class="card">
+      <h1>Create an animation</h1>
+      <p>Describe a loop — you'll get two takes in different styles.</p>
+      <form id="create" class="create-form">
+        <textarea id="prompt" required minlength="3" maxlength="500"
+          placeholder="e.g. a neon jellyfish drifting through a starry ocean"></textarea>
+        <button id="go" class="btn btn-pink" type="submit">✨ Create</button>
+      </form>
     </section>
+    <section id="variations" class="variations" aria-live="polite"></section>
   </main>
+  <script src="/static/js/studio.js"></script>
 </body>
 </html>
