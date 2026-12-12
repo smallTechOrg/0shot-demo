@@ -1,0 +1,144 @@
+/* Animation Studio — base design tokens and shared component classes (spec/ui.md).
+   Scaffold placeholder: P1-D replaces this file with the full component styles,
+   keeping these tokens and class names (the contract with the Gallery). */
+
+:root {
+  --c-bg: #fff8ec;
+  --c-ink: #1d1534;
+  --c-pink: #ff4fa3;
+  --c-yellow: #ffd23f;
+  --c-teal: #1fd1c1;
+  --c-purple: #7b5cff;
+  --c-orange: #ff8a3d;
+  --c-muted: #6b6385;
+  --c-card: #ffffff;
+  --radius: 18px;
+  --shadow-sticker: 4px 4px 0 var(--c-ink);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --font: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--c-purple);
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-purple);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 3px solid var(--c-ink);
+  background: var(--c-yellow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-link.is-active {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+.card {
+  background: var(--c-card);
+  border: 3px solid var(--c-ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sticker);
+  padding: var(--space-5);
+}
+
+.badge,
+.chip {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  border: 2px solid var(--c-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.badge-stub {
+  background: var(--c-bg);
+  color: var(--c-muted);
+  border-style: dashed;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--c-muted);
+  padding: var(--space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

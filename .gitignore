@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# runtime data: SQLite DBs (dev, test, e2e) and logs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+logs/
+
+# test artefacts
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+*.gif
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
